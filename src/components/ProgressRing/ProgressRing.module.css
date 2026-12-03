@@ -1,0 +1,62 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: var(--ring-color);
+  opacity: 0.16;
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.svg {
+  position: relative;
+  z-index: 1;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.track {
+  stroke: var(--color-surface-sunken);
+  fill: none;
+}
+
+.indicator {
+  stroke: var(--ring-color);
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-out-soft),
+              stroke var(--duration-base) var(--ease-calm);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.ping {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 2px solid var(--ring-color);
+  opacity: 0;
+  z-index: 0;
+  animation: ping-out 1.1s var(--ease-out-soft);
+}
+
+@keyframes ping-out {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}

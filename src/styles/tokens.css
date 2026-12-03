@@ -1,0 +1,90 @@
+/* ============================================================
+   استقامة — Design Tokens
+   Brand hues verbatim (teal / teal-light / navy / mint); every
+   other token is derived from them so the palette stays coherent.
+   ============================================================ */
+:root {
+  /* ---- brand ---- */
+  --color-primary: #0b7577;
+  --color-primary-strong: #085f61;
+  --color-secondary: #67b9b7;
+  --color-ink: #053a45;
+
+  /* ---- neutrals (warm, not clinical white) ---- */
+  --color-bg: #f6f9f8;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef4f2;
+  --color-border: #e1e9e7;
+  --color-border-strong: #cddad7;
+
+  /* ---- text ---- */
+  --color-text: #0e2c31;
+  --color-text-muted: #5b7570;
+  --color-text-faint: #91a6a2;
+  --color-text-on-primary: #f6faf9;
+
+  /* ---- semantic states (calm, never alarming) ---- */
+  --color-success: #4f9d6e;
+  --color-success-bg: #ecf5ee;
+  --color-warning: #c99a3d;
+  --color-warning-bg: #faf3e3;
+  --color-danger: #cf7a63;
+  --color-danger-bg: #fbeee9;
+
+  /* ---- typography ---- */
+  --font-ar-display: "Cairo", "Tajawal", sans-serif;
+  --font-ar-body: "Tajawal", "Cairo", sans-serif;
+  --font-en-display: "Poppins", "Inter", sans-serif;
+  --font-en-body: "Inter", "Poppins", sans-serif;
+  --font-numeral: "Poppins", "Inter", sans-serif;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 2.75rem;
+
+  /* ---- spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  /* ---- radius (soft, human) ---- */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-full: 999px;
+
+  /* ---- elevation (kept quiet) ---- */
+  --shadow-xs: 0 1px 2px rgba(5, 40, 45, 0.05);
+  --shadow-sm: 0 4px 16px -8px rgba(5, 40, 45, 0.12);
+  --shadow-md: 0 12px 32px -12px rgba(5, 40, 45, 0.16);
+  --shadow-lg: 0 24px 64px -20px rgba(5, 40, 45, 0.22);
+  --shadow-focus: 0 0 0 3px rgba(11, 117, 119, 0.22);
+
+  /* ---- motion ---- */
+  --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --duration-breathe: 4200ms;
+
+  --sidebar-w: 264px;
+  --content-max: 1180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-breathe: 0ms; }
+}

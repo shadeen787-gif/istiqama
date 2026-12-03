@@ -1,0 +1,12 @@
+.card { display: flex; flex-direction: column; gap: var(--space-3); }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.icon {
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken); color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.label { font-size: var(--text-xs); font-weight: 700; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.value { font-size: var(--text-2xl); font-weight: 800; font-family: var(--font-numeral); }
+.delta { font-size: var(--text-xs); font-weight: 700; }
+.delta[data-positive="true"] { color: var(--color-success); }
+.delta[data-positive="false"] { color: var(--color-danger); }

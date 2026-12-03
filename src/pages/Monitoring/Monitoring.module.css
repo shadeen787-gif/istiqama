@@ -1,0 +1,172 @@
+/* معاينة الكاميرا: نفس شكل صفحة التمرين (معكوسة كالمرآة + هيكل الجسم فوقها) */
+.camBox {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-ink);
+  box-shadow: var(--shadow-sm);
+  outline: 3px solid transparent;
+  margin-bottom: var(--space-6);
+  transition: outline-color var(--duration-base) var(--ease-calm);
+}
+.camBox[data-ready="false"] { display: none; }
+.camBox[data-tone="good"] { outline-color: var(--color-success); }
+.camBox[data-tone="adjust"] { outline-color: var(--color-warning); }
+
+/* الفيديو والـ canvas معكوسان معًا ليتطابق الهيكل مع الصورة */
+.camVideo, .camCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.camOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-5);
+  background: rgba(5, 58, 69, 0.55);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.liveDot {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 9px;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.statusMessage {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 320px;
+  text-align: center;
+}
+.errorIcon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--color-danger-bg); color: var(--color-danger);
+  display: flex; align-items: center; justify-content: center;
+}
+.errorText { font-size: var(--text-base); color: var(--color-text); line-height: 1.7; }
+
+.calibrating {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  max-width: 19ch;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.checkCount {
+  font-family: var(--font-numeral);
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.stateLabel {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  margin-top: var(--space-2);
+}
+.good .stateLabel { color: var(--color-success); }
+.warning .stateLabel { color: var(--color-warning); }
+.danger .stateLabel { color: var(--color-danger); }
+
+.emoji { font-size: 34px; line-height: 1; margin-bottom: var(--space-1); }
+
+.message {
+  margin-top: var(--space-6);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  text-align: center;
+  max-width: 32ch;
+  min-height: 1.6em;
+  line-height: 1.7;
+}
+
+.actions {
+  margin-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 320px;
+}
+
+.actionRow { display: flex; gap: var(--space-3); width: 100%; }
+.actionRow > * { flex: 1; }
+
+.stopLink {
+  border: none;
+  background: transparent;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  padding: var(--space-2);
+}
+.stopLink:hover { color: var(--color-danger); }
+
+.problemBox {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 360px;
+}
+.problemChip {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.problemChip[data-level="danger"] { background: var(--color-danger-bg); color: var(--color-danger); }
+.recTitle { font-size: var(--text-xs); color: var(--color-text-faint); font-weight: 700; margin-top: var(--space-2); }
+.recList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); width: 100%; }
+.recItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+.recText { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); text-align: start; }
+.recName { font-weight: 800; font-size: var(--text-base); color: var(--color-text); }
+.recWhy { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; text-align: center; }
+.recText .recWhy { text-align: start; }
+
+.notifyLine { font-size: var(--text-xs); color: var(--color-text-faint); font-weight: 700; text-align: center; }

@@ -1,0 +1,16 @@
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.icon { flex: none; display: inline-flex; opacity: 0.85; }
+
+.info { background: var(--color-surface-sunken); color: var(--color-text-muted); }
+.success { background: var(--color-success-bg); color: var(--color-success); }
+.warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.danger { background: var(--color-danger-bg); color: var(--color-danger); }
