@@ -19,7 +19,7 @@ export type SkeletonTone = "neutral" | "good" | "adjust";
 interface Options {
   enabled: boolean;
   /** يُستدعى مع كل إطار جديد. landmarks = 33 نقطة بإحداثيات 0..1، أو null لو ما انكشف جسم. */
-  onFrame?: (landmarks: PoseLandmark[] | null, nowMs: number) => void;
+  onFrame?: (landmarks: PoseLandmark[] | null, nowMs: number, aspect?: number) => void;
   /** لون الهيكل حسب حالة التمرين. */
   tone?: SkeletonTone;
   /** أقصى عدد إطارات تحليل بالثانية. */
@@ -154,7 +154,7 @@ export function usePoseCamera({ enabled, onFrame, tone = "neutral", fps = 15, sc
         return;
       }
       if (!document.hidden) draw(lm); // لا نرسم والتبويب مخفي
-      onFrameRef.current?.(lm, now);
+      onFrameRef.current?.(lm, now, video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : undefined);
     }
 
     async function start() {

@@ -4,6 +4,18 @@
  * لازم تبقى المتغيرات {name} نفسها بالضبط في الترجمة.
  */
 export const en: Record<string, string> = {
+  "اثبت لحظة في وضع البداية…": "Hold still in the start position…",
+  "ابدأ الحركة بهدوء.": "Begin the movement gently.",
+  "تمام، كمّل الحركة.": "Good, keep the movement going.",
+  "ثبّت قليلًا…": "Hold it…",
+  "ممتاز، استمر.": "Great, keep going.",
+  "ارجع لوضع البداية بهدوء.": "Slowly return to the start position.",
+  "حاول تكمل الحركة بهدوء.": "Try to complete the movement gently.",
+  "تأكد أنك ظاهر أمام الكاميرا.": "Make sure you're visible to the camera.",
+  "هذا التمرين يحتاج أن تكون الكاميرا أمامك.": "This exercise needs the camera in front of you.",
+  "تعذر التحقق من الحركة بدقة.": "We couldn't verify the movement accurately.",
+  "أحسنت! أكملت التمرين.": "Well done! You completed the exercise.",
+  "التمرين متوقف مؤقتًا.": "Exercise paused.",
   "جارٍ التحقق من الصلاحيات...": "Verifying permissions...",
   "ابدأ": "Start",
   "إخفاء كلمة المرور": "Hide password",

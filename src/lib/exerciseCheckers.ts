@@ -1,6 +1,7 @@
 import { VISIBILITY_MIN, type PoseLandmark } from "./poseTypes";
 
 import { lazyTr, tr } from "../i18n";
+import { createValidatorChecker, hasValidator } from "./exerciseEngine/validatorChecker";
 /**
  * مدقّقات التمارين — قواعد هندسية بسيطة على نقاط الجسم التي يستخرجها MediaPipe PoseLandmarker.
  *
@@ -842,12 +843,23 @@ const FACTORIES: Record<string, (target: number) => ExerciseChecker> = {
 };
 
 export function coachModeFor(exerciseId: string): CoachMode {
-  return exerciseId in FACTORIES ? "camera" : "manual";
+  return hasValidator(exerciseId) || exerciseId in FACTORIES ? "camera" : "manual";
 }
 
-export function createChecker(exerciseId: string, targetReps: number): ExerciseChecker | null {
+/**
+ * التمارين الستة الأساسية يتحقق منها محرك التحقق الجديد (lib/exerciseEngine)،
+ * والباقي (micro-circulation, leg-activation) يبقى على مدقّقاته القديمة.
+ * @param getAspect عرض الفيديو ÷ ارتفاعه
+ */
+export function createChecker(
+  exerciseId: string,
+  targetReps: number,
+  getAspect?: () => number,
+): ExerciseChecker | null {
+  const target = Math.max(1, Math.round(targetReps));
+  if (hasValidator(exerciseId)) return createValidatorChecker(exerciseId, target, getAspect);
   const make = FACTORIES[exerciseId];
-  return make ? make(Math.max(1, Math.round(targetReps))) : null;
+  return make ? make(target) : null;
 }
 
 /** وصف كل قاعدة (للتوثيق وللشاشة). */

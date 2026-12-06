@@ -125,6 +125,7 @@ function ExerciseRun({ exercise, from }: { exercise: ExerciseData; from: string 
   const [coach, setCoach] = useState<CoachFrame | null>(null);
   const savedRef = useRef(false);
   const checkerRef = useRef<ExerciseChecker | null>(null);
+  const aspectRef = useRef(4 / 3);
 
   const done = result !== null;
   const cameraMode = kind === "camera" && cameraOn;
@@ -144,12 +145,13 @@ function ExerciseRun({ exercise, from }: { exercise: ExerciseData; from: string 
 
   // مدقّق جديد (معايرة جديدة وعدّاد من الصفر) كلما شغّلنا الكاميرا
   useEffect(() => {
-    checkerRef.current = cameraMode ? createChecker(exercise.id, target) : null;
+    checkerRef.current = cameraMode ? createChecker(exercise.id, target, () => aspectRef.current) : null;
   }, [exercise.id, target, cameraMode]);
 
-  const onFrame = useCallback((lm: Parameters<ExerciseChecker["update"]>[0], now: number) => {
+  const onFrame = useCallback((lm: Parameters<ExerciseChecker["update"]>[0], now: number, aspect?: number) => {
     const checker = checkerRef.current;
     if (!checker) return;
+    if (aspect) aspectRef.current = aspect;
     const frame = checker.update(lm, now);
     setCoach((prev) => (sameFrame(prev, frame) ? prev : frame));
   }, []);
